@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>odenep</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{font-family:Manrope,sans-serif;line-height:1.6;color-scheme:dark;--gold:#e3c16a;--text:#c7c0aa;--border:#483c24;--panel:#17150f;scroll-behavior:smooth;scroll-padding-top:104px}
+*{box-sizing:border-box}body{margin:0;background:#080808;color:var(--text);min-height:100vh}h1,h2,h3,p{margin:0}a{color:inherit;text-decoration:none}svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}.wrap{width:min(960px,calc(100% - 52px));margin:auto}header{position:sticky;top:0;z-index:5;background:#080808f7;border-bottom:1px solid #27231a}nav,.brand,.tabs,.social-links,.social-links a,.hero,.music,.heading,.music h2{display:flex;align-items:center}nav{height:80px;justify-content:space-between}
+
+/* Logo: 'O' preto em quadrado degradê amarelo e rosa (mais amarelo) */
+.brand{display:flex;align-items:center;text-decoration:none}
+.brand-box{width:36px;height:36px;background:linear-gradient(135deg, #fde047 0%, #fcd34d 55%, #fb7185 100%);color:#080808;font-weight:800;font-size:21px;border-radius:8px;display:grid;place-items:center;line-height:1;box-shadow:0 2px 10px rgba(252,211,77,0.25);transition:transform .2s,box-shadow .2s}
+.brand:hover .brand-box{transform:scale(1.06);box-shadow:0 4px 14px rgba(252,211,77,0.4)}
+
+/* Nome Odenep e Títulos Projects / Friends em degradê Amarelo e Rosa (mais amarelo) */
+h1 span,
+.heading h2{background:linear-gradient(135deg, #fde047 0%, #fcd34d 55%, #fb7185 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;display:inline-block}
+
+.tabs{height:100%;gap:38px}.tabs a{position:relative;display:grid;place-items:center;height:100%;font-weight:600;font-size:15px;transition:color .2s}.tabs a[aria-current],.tabs a:hover{color:var(--gold)}.tabs a[aria-current]:after{content:'';position:absolute;bottom:-1px;width:100%;height:2px;background:var(--gold)}a:focus-visible{outline:2px solid var(--gold);outline-offset:5px}
+.hero{gap:44px;padding:60px 0 50px}.portrait{position:relative;border-radius:50%;width:170px;aspect-ratio:1;flex:none;border:1px solid #776032;background:radial-gradient(#382e16,#19160d 72%);display:grid;place-items:center;overflow:hidden}.portrait img{width:92%;height:92%;object-fit:contain;image-rendering:pixelated}.spark{position:absolute;background:#f6d574;clip-path:polygon(40% 0,60% 0,60% 35%,100% 35%,100% 65%,60% 65%,60% 100%,40% 100%,40% 65%,0 65%,0 35%,40% 35%);height:13px;width:11px}.spark:nth-child(2){left:17%;top:24%}.spark:nth-child(3){right:13%;top:34%;scale:.7}.spark:nth-child(4){left:10%;top:59%;scale:.55}h1{font-size:clamp(32px,4vw,46px);font-weight:600;letter-spacing:-1.7px;line-height:1.25;color:#f4efdf}
+.social-links{margin-top:22px;gap:12px;flex-wrap:wrap}.social-links a{gap:8px;padding:8px 15px;border:1px solid #51452a;border-radius:8px;font-size:14px;font-weight:600;color:var(--gold);transition:.2s;cursor:pointer}.social-links svg{width:17px;height:17px}.social-links a:hover{background:var(--gold);color:#080808;border-color:var(--gold)}
+
+/* Jolteon da introdução: clique = pulinho + correndo, SEM mudar de tamanho ou posição.
+   (Sem transição de width/height: a troca de sprite é instantânea.) */
+.portrait img{cursor:pointer;transition:transform .18s ease}
+.portrait img:hover{transform:scale(1.04)}
+.portrait img.hop{animation:jolteonHop .65s cubic-bezier(.34,1.56,.4,1)}
+@keyframes jolteonHop{
+  0%{transform:translateY(0)}
+  30%{transform:translateY(-10px)}
+  50%{transform:translateY(0)}
+  65%{transform:translateY(-5px)}
+  100%{transform:translateY(0)}
+}
+
+.cards,.projects{display:grid;gap:20px;grid-template-columns:repeat(3,1fr)}.card,.project,.friends{background:var(--panel);border:1px solid var(--border);border-radius:16px}.card{padding:25px 26px 27px}.card svg{display:block;width:28px;height:28px;color:var(--gold);margin-bottom:15px}h2,h3{color:var(--gold);font-weight:600;letter-spacing:-.45px}.card h2{font-size:21px;margin-bottom:7px}p{font-size:15px;line-height:1.7}
+
+/* Horário de Brasília UTC-3 no Card About Me */
+.time-info{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:500;color:#7d7461;margin-top:14px;letter-spacing:0.2px}
+.time-info svg{width:13px;height:13px;stroke:currentColor;opacity:0.75;margin-bottom:0}
+
+/* Now Playing — sem card, só o conteúdo */
+.music{gap:21px}
+.cover{border-radius:16px;object-fit:cover;border:1px solid rgba(227,193,106,0.3);box-shadow:0 6px 18px rgba(0,0,0,0.55);display:block;transition:all 0.4s ease;background:#100e0a}
+.music:hover .cover{transform:scale(1.04)}
+.music h2{gap:10px;font-size:19px;margin-bottom:4px}.music h2 svg{width:24px}
+.wave{display:flex;gap:4px;align-items:center;margin-left:auto;padding-right:6px}
+.wave i{background:#cdab56;width:3px;border-radius:4px;transform-origin:bottom;transition:transform .2s}
+.wave.is-playing i{animation:wavePulse 1.2s ease-in-out infinite alternate}
+@keyframes wavePulse{0%{transform:scaleY(0.35)}100%{transform:scaleY(1.2)}}
+.music .np-ago{margin:10px 0 0;font-size:.82rem;color:#9e947d}
+
+.heading{gap:13px;margin:56px 0 24px;color:var(--gold)}.heading h2{font-size:27px}.heading svg{width:27px;height:27px}.heading:after{content:'';height:1px;background:#393020;flex:1;margin-left:10px}
+.projects{grid-template-columns:repeat(2,1fr)}.project{overflow:hidden}
+.project div{padding:18px 24px 22px}.project h3{font-size:19px;margin-bottom:4px}
+
+/* Containers dos Sprites dos Projetos */
+.project-preview{width:100%;height:105px;background:radial-gradient(circle at center, #261f12 0%, #110f0a 100%);border-bottom:1px solid var(--border);display:grid;place-items:center;overflow:hidden}
+.jolteon-sprite{height:75px;width:auto;image-rendering:pixelated;filter:drop-shadow(0 4px 8px rgba(0,0,0,0.45))}
+
+/* Ampulheta animada infinita */
+.hourglass-svg{animation:hgTurn 4s cubic-bezier(0.65, 0, 0.35, 1) infinite;filter:drop-shadow(0 3px 8px rgba(227,193,106,0.25))}
+@keyframes hgTurn{0%,78%{transform:rotate(0deg)}88%,100%{transform:rotate(180deg)}}
+.sand-stream{animation:sandFlow 0.3s linear infinite}
+@keyframes sandFlow{from{stroke-dashoffset:4}to{stroke-dashoffset:0}}
+.sand-top{transform-origin:16px 8px;animation:drainTop 4s linear infinite}
+.sand-bottom{transform-origin:16px 24px;animation:fillBottom 4s linear infinite}
+@keyframes drainTop{0%{transform:scaleY(1);opacity:1}75%{transform:scaleY(0.12);opacity:0.5}78%,100%{transform:scaleY(1);opacity:1}}
+@keyframes fillBottom{0%{transform:scaleY(0.15)}75%{transform:scaleY(1.15)}78%,100%{transform:scaleY(0.15)}}
+
+.friends{display:flex;align-items:center;gap:20px;padding:28px}.friends svg{color:var(--gold);width:34px;height:34px}.friends h3{font-size:18px}
+footer{margin-top:70px;border-top:1px solid #292419;padding:26px 0 40px;display:flex;justify-content:space-between;font-size:14px}footer a{color:var(--gold)}
+
+@media(max-width:760px){.wrap{width:calc(100% - 36px)}.tabs{gap:21px}.hero{gap:24px}.portrait{width:140px}.cards{gap:12px}.card{padding:20px}.wave i:nth-child(n+25){display:none}}
+@media(max-width:640px){nav{height:66px}.tabs{gap:16px}.tabs a{font-size:13px}.hero{padding:36px 0;flex-direction:column;gap:20px;text-align:center}.social-links{justify-content:center;gap:8px;margin-top:16px}.social-links a{padding:7px 10px;font-size:13px;gap:5px}.cards,.projects{grid-template-columns:1fr}.card{display:grid;grid-template-columns:30px 1fr;column-gap:14px}.card h2{font-size:19px;margin-bottom:3px}.card svg{grid-row:span 2;margin-top:3px;width:24px;height:24px}.card .time-info{grid-column:2;margin-top:6px}.wave{display:none}.heading{margin:36px 0 18px}.heading h2{font-size:24px}}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}.portrait img.hop{animation:none}}
+#me{display:grid;grid-template-columns:minmax(0,1fr) 230px;align-items:center;gap:40px 24px;padding-top:46px}
+.hero{padding:0}
+.cards{grid-column:1/-1;grid-row:2}
+/* Now playing na região de sempre, um pouquinho mais para a esquerda */
+.music{grid-column:2;grid-row:1;width:100%;margin:0;transform:translateX(-18px);flex-direction:column;justify-content:center;gap:12px;text-align:center;position:relative}
+.music .cover{width:160px;height:160px;margin:0 auto}
+.music h2{justify-content:center;font-size:18px;margin-bottom:0;gap:8px}
+.music p{font-size:15px}
+.music .wave{display:none}
+@media(min-width:761px) and (max-width:920px){.hero{gap:24px}.portrait{width:135px}.social-links{gap:7px}.social-links a{padding:8px 10px}#me{grid-template-columns:minmax(0,1fr) 210px}}
+@media(max-width:760px){#me{grid-template-columns:1fr;gap:24px;padding-top:32px}.hero{justify-content:center}.music{grid-column:1;grid-row:2;width:280px;max-width:100%;justify-self:center;transform:none}.cards{grid-row:3}.social-links{gap:8px}.social-links a{padding:7px 10px}}
+@media(max-width:400px){.social-links a{padding:7px 8px}.social-links{gap:6px}}
+</style>
+</head>
+<body>
+<header>
+  <nav class="wrap" aria-label="Main">
+    <a href="#me" class="brand" aria-label="odenep">
+      <div class="brand-box">O</div>
+    </a>
+    <div class="tabs">
+      <a href="#me" aria-current="location">Me</a>
+      <a href="#projects">Projects</a>
+      <a href="#friends">Friends</a>
+    </div>
+  </nav>
+</header>
+<main class="wrap">
+<section id="me">
+<div class="hero">
+  <div class="portrait"><img id="hero-jolteon" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/135.png" alt="Jolteon pixel art" title="Clique!"><i class="spark"></i><i class="spark"></i><i class="spark"></i></div>
+  <div>
+    <h1>Hello, I'm <span>Odenep!</span></h1>
+    <div class="social-links">
+      <a href="https://github.com/odenep" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" style="fill:currentColor;stroke:none"><path d="M12 .8a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.55v-2.15c-3.21.7-3.89-1.36-3.89-1.36-.52-1.34-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.11-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.76 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.77.11 3.06.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.4-5.27 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.66.8.55A11.5 11.5 0 0 0 12 .8Z"/></svg>GitHub</a>
+      <a id="discord-btn" role="button" title="Clique para copiar penedo1786"><svg viewBox="0 0 24 24" style="fill:currentColor;stroke:none"><path fill-rule="evenodd" d="M5 4q2-1 4-1.3l.6 1.4q2.4-.4 4.8 0l.7-1.4Q17 3 19 4q4.5 6 4.5 13.5-2.5 2-6 3l-1.2-2 2-1.1-.5-.5q-5.8 2.6-11.6 0l-.5.5 2 1.1-1.2 2q-3.5-1-6-3Q.5 10 5 4M6 12.5a2 2.4 0 1 0 4 0 2 2.4 0 1 0-4 0m8 0a2 2.4 0 1 0 4 0 2 2.4 0 1 0-4 0"/></svg><span id="discord-text">Discord</span></a>
+      <a href="https://x.com/penedo071" target="_blank" rel="noopener noreferrer" aria-label="X"><svg viewBox="0 0 24 24" aria-hidden="true" style="fill:currentColor;stroke:none"><path d="M18.9 2H22l-7.1 8.2L23.3 22h-6.6l-5.2-7.2L5.2 22H2l8-9.2L1.9 2h6.8l4.7 6.4zm-1.2 18h1.8L7.7 3.9H5.8z"/></svg>X</a>
+    </div>
+  </div>
+</div>
+
+<div class="cards">
+  <!-- Card About Me -->
+  <section class="card">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a6 5 0 0 1 6-5h4a6 5 0 0 1 6 5v2"/></svg>
+    <h2>About me</h2>
+    <p>Just a guy who likes programming and learning new things</p>
+    <div class="time-info" title="Horário Oficial de Brasília">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+      <span>Brasília (UTC-3) • <b id="br-clock" style="font-weight:600;color:#9e947d">--:--</b></span>
+    </div>
+  </section>
+
+  <!-- Card Studies -->
+  <section class="card"><svg viewBox="0 0 24 24"><path d="m1 9 11-5 11 5-11 5zM5 11v6q7 5 14 0v-6M22 10v6"/></svg><h2>Studies</h2><p>Mathematics, Physics and Computer Science.</p></section>
+
+  <!-- Card Hobbies com Controle de Videogame -->
+  <section class="card">
+    <svg viewBox="0 0 24 24">
+      <path d="M6 12h4M8 10v4M15 13h.01M18 11h.01"/>
+      <path d="M17.3 5H6.7A4.7 4.7 0 0 0 2 9.7v4.6A4.7 4.7 0 0 0 6.7 19h10.6a4.7 4.7 0 0 0 4.7-4.7V9.7A4.7 4.7 0 0 0 17.3 5z"/>
+    </svg>
+    <h2>Hobbies</h2>
+    <p>Pokémon, TFT, minecraft, soccer and music.</p>
+  </section>
+</div>
+
+<!-- Now Playing (sem card, na região de sempre): capa, título e última tocada -->
+<section class="music">
+  <img id="album-cover" class="cover" src="https://images.unsplash.com/photo-1614613535308-eb5fbd3d2c17?w=300&auto=format&fit=crop&q=80" alt="Album Cover">
+  <div>
+    <h2><svg viewBox="0 0 24 24"><path d="M3 16v-4a9 9 0 1 1 18 0v4"/><rect x="3" y="13" width="5" height="8" rx="2"/><rect x="16" y="13" width="5" height="8" rx="2"/></svg><span id="np-title">Now playing</span></h2>
+    <p id="track" aria-live="polite">Nothing playing right now</p>
+    <p class="np-ago" id="np-ago" hidden></p>
+  </div>
+  <div class="wave" aria-hidden="true"></div>
+</section>
+</section>
+
+<!-- Projects -->
+<section id="projects">
+  <div class="heading"><svg viewBox="0 0 24 24"><path d="M2 18V6a2 2 0 0 1 2-2h6l3 3h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2Z"/></svg><h2>Projects</h2></div>
+  <div class="projects">
+    <article class="project">
+      <div class="project-preview">
+        <img class="jolteon-sprite" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated/135.gif" alt="Jolteon animado">
+      </div>
+      <div><h3>Personal website</h3><p>My first project, a place to get to know me :)</p></div>
+    </article>
+
+    <article class="project">
+      <div class="project-preview">
+        <svg class="hourglass-svg" viewBox="0 0 32 32" width="56" height="56" style="image-rendering:pixelated">
+          <rect x="6" y="3" width="20" height="2" fill="#e3c16a"/>
+          <rect x="8" y="5" width="16" height="1" fill="#9e7c2f"/>
+          <rect x="8" y="26" width="16" height="1" fill="#9e7c2f"/>
+          <rect x="6" y="27" width="20" height="2" fill="#e3c16a"/>
+          <rect x="7" y="6" width="2" height="20" fill="#c79d3e"/>
+          <rect x="23" y="6" width="2" height="20" fill="#c79d3e"/>
+          <path d="M10 6h12v3l-4 5v4l4 5v3H10v-3l4-5v-4l-4-5V6z" fill="#14120c" stroke="#5c4a24" stroke-width="1"/>
+          <path class="sand-top" d="M11 8h10l-3 4h-4z" fill="#f6d574"/>
+          <line class="sand-stream" x1="16" y1="12" x2="16" y2="21" stroke="#f6d574" stroke-width="1.5" stroke-dasharray="2 2"/>
+          <path class="sand-bottom" d="M12 24h8l-2-3h-4z" fill="#f6d574"/>
+        </svg>
+      </div>
+      <div><h3>Next project</h3><p>Coming soon...</p></div>
+    </article>
+  </div>
+</section>
+
+<!-- Friends -->
+<section id="friends">
+  <div class="heading"><svg viewBox="0 0 24 24"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2q0-5 7-5t7 5v2M16 3a4 4 0 0 1 0 8m2 4q4 1 4 6"/></svg><h2>Friends</h2></div>
+  <div class="friends"><svg viewBox="0 0 24 24"><path d="M12 21 2 11V6h2V4h6v2h4V4h6v2h2v5z"/></svg><div><h3>My friends</h3><p>Friend profiles coming soon, i think.</p></div></div>
+</section>
+
+<footer><span>© Odenep</span><a href="#me">Back to top ↑</a></footer>
+</main>
+
+<script>
+const tabs=[...document.querySelectorAll('.tabs a')];
+function updateTabs(){let current=tabs.filter(a=>document.querySelector(a.hash).getBoundingClientRect().top<=140).pop()||tabs[0];tabs.forEach(a=>a===current?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'))}
+function makeRoom(){const friends=document.querySelector('#friends');document.body.style.paddingBottom=Math.max(0,innerHeight-104-(document.querySelector('footer').getBoundingClientRect().bottom-friends.getBoundingClientRect().top))+'px'}
+makeRoom();addEventListener('resize',makeRoom);document.fonts.ready.then(makeRoom);
+for(const e of ['scroll','resize','hashchange'])addEventListener(e,updateTabs);updateTabs();
+
+const wave=document.querySelector('.wave');
+const heights=[6,12,18,10,24,40,27,15,21,34,47,31,17,10,20,32,23,12,19,37,52,36,22,31,16,9,19,28,43,26,14,21,33,23,11,17,9,6];
+heights.forEach((h, idx) => {
+  const i=document.createElement('i');
+  i.style.height=h+'px';
+  i.style.animationDelay=(idx * 0.05)+'s';
+  wave.append(i);
+});
+
+// Relógio em Tempo Real: Horário de Brasília (UTC-3)
+function updateBrasiliaTime() {
+  const clockEl = document.getElementById('br-clock');
+  if (!clockEl) return;
+  const now = new Date();
+  clockEl.textContent = new Intl.DateTimeFormat('pt-BR', {
+    timeZone: 'America/Sao_Paulo',
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: false
+  }).format(now);
+}
+updateBrasiliaTime();
+setInterval(updateBrasiliaTime, 1000);
+
+// Copiar Usuário do Discord ao Clicar
+const discordBtn = document.getElementById('discord-btn');
+const discordText = document.getElementById('discord-text');
+if (discordBtn && discordText) {
+  discordBtn.addEventListener('click', () => {
+    navigator.clipboard.writeText('penedo1786').then(() => {
+      const original = discordText.textContent;
+      discordText.textContent = 'Copied!';
+      setTimeout(() => { discordText.textContent = original; }, 2000);
+    }).catch(() => {
+      prompt('Copie o usuário do Discord:', 'penedo1786');
+    });
+  });
+}
+
+/* ============================================================
+   JOLTEON DA INTRODUÇÃO — clique = pulinho + 3s correndo,
+   SEM mudar de tamanho e SEM se deslocar.
+
+   1. No carregamento, medimos os pixels pintados dos dois
+      sprites (parado e correndo) via canvas.
+   2. Recortamos o PNG parado, removendo as margens transpa-
+      rentes assimétricas (era isso que fazia ele "assentar"
+      deslocado ao voltar da corrida). Agora o corpo fica
+      exatamente no centro do círculo.
+   3. A caixa do GIF é calculada para o corpo ter a MESMA
+      altura do sprite parado, e a troca é instantânea (sem
+      transição de width/height = sem "crescer por um instante").
+   4. Se o corpo do GIF não estiver centrado no próprio
+      canvas, um translate compensa (propriedade 'translate',
+      que se compõe com a animação do pulo sem conflitar).
+   ============================================================ */
+const heroJolteon = document.getElementById('hero-jolteon');
+const JOLTEON_STATIC   = 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/135.png';
+const JOLTEON_ANIMATED = 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated/135.gif';
+
+const jolteon = { ready: false, croppedSrc: null, staticW: 0, staticH: 0, runW: 74, runH: 74, runTx: 0, runTy: 0, timer: null };
+
+function loadSprite(url) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    img.onload = () => resolve(img);
+    img.onerror = reject;
+    img.src = url;
+  });
+}
+
+// Mede a área realmente pintada de um sprite (ignora transparência)
+function paintedBounds(img) {
+  const c = document.createElement('canvas');
+  c.width = img.naturalWidth; c.height = img.naturalHeight;
+  const ctx = c.getContext('2d');
+  ctx.drawImage(img, 0, 0);
+  const d = ctx.getImageData(0, 0, c.width, c.height).data;
+  let minX = c.width, minY = c.height, maxX = -1, maxY = -1;
+  for (let y = 0; y < c.height; y++) {
+    for (let x = 0; x < c.width; x++) {
+      if (d[(y * c.width + x) * 4 + 3] > 0) {
+        if (x < minX) minX = x;
+        if (x > maxX) maxX = x;
+        if (y < minY) minY = y;
+        if (y > maxY) maxY = y;
+      }
+    }
+  }
+  if (maxX < 0) return null;
+  return { nw: c.width, nh: c.height, minX: minX, minY: minY,
+           w: maxX - minX + 1, h: maxY - minY + 1,
+           cx: (minX + maxX) / 2, cy: (minY + maxY) / 2 };
+}
+
+(async () => {
+  if (!heroJolteon) return;
+  try {
+    const [statImg, animImg] = await Promise.all([loadSprite(JOLTEON_STATIC), loadSprite(JOLTEON_ANIMATED)]);
+    const s = paintedBounds(statImg);
+    const a = paintedBounds(animImg);
+    if (!s || !a || !s.h || !a.h) return;
+
+    // Recorte do sprite parado (só a parte pintada, sem margens)
+    const crop = document.createElement('canvas');
+    crop.width = s.w; crop.height = s.h;
+    crop.getContext('2d').drawImage(statImg, s.minX, s.minY, s.w, s.h, 0, 0, s.w, s.h);
+    const croppedSrc = crop.toDataURL('image/png');
+
+    // Altura do corpo que o sprite parado ocupa hoje: 92% do círculo × (parte pintada / 96)
+    const bodyH = 92 * s.h / s.nh;   // % do círculo
+
+    // Estado PARADO: caixa na proporção do recorte, corpo centrado no círculo
+    const staticW = bodyH * s.w / s.h;
+
+    // Estado CORRENDO: mesma altura de corpo; largura segue a proporção do GIF,
+    // limitada a 96% para nunca vazar do círculo
+    let runH = bodyH * a.nh / a.h;
+    let runW = runH * a.nw / a.nh;
+    if (runW > 96) { runW = 96; runH = runW * a.nh / a.nw; }
+
+    // Compensação: centraliza o corpo do GIF caso ele não esteja
+    // centrado no próprio canvas (em % da caixa do próprio GIF)
+    const runTx = -(a.cx - a.nw / 2) / a.nw * 100;
+    const runTy = -(a.cy - a.nh / 2) / a.nh * 100;
+
+    jolteon.croppedSrc = croppedSrc;
+    jolteon.staticW = staticW; jolteon.staticH = bodyH;
+    jolteon.runW = runW;       jolteon.runH = runH;
+    jolteon.runTx = runTx;     jolteon.runTy = runTy;
+    jolteon.ready = true;
+
+    // Aplica o recorte já no estado parado (mesmo tamanho de sempre, agora centrado)
+    heroJolteon.src = croppedSrc;
+    heroJolteon.style.width  = staticW + '%';
+    heroJolteon.style.height = bodyH + '%';
+  } catch (e) { /* canvas/CORS indisponível: usa o caminho simples */ }
+})();
+
+if (heroJolteon) {
+  heroJolteon.addEventListener('click', () => {
+    heroJolteon.classList.remove('hop');
+    void heroJolteon.offsetWidth; // reinicia a animação do pulo
+    heroJolteon.classList.add('hop');
+    clearTimeout(jolteon.timer);
+
+    if (jolteon.ready) {
+      // Correndo: caixa calibrada + corpo centralizado (troca instantânea)
+      heroJolteon.src = JOLTEON_ANIMATED;
+      heroJolteon.style.width  = jolteon.runW + '%';
+      heroJolteon.style.height = jolteon.runH + '%';
+      heroJolteon.style.translate = jolteon.runTx + '% ' + jolteon.runTy + '%';
+      jolteon.timer = setTimeout(() => {
+        heroJolteon.src = jolteon.croppedSrc;
+        heroJolteon.style.width  = jolteon.staticW + '%';
+        heroJolteon.style.height = jolteon.staticH + '%';
+        heroJolteon.style.translate = '';
+      }, 3000);
+    } else {
+      // Fallback (sem calibração): GIF em caixa aproximada
+      heroJolteon.src = JOLTEON_ANIMATED;
+      heroJolteon.style.width  = '74%';
+      heroJolteon.style.height = '74%';
+      jolteon.timer = setTimeout(() => {
+        heroJolteon.src = JOLTEON_STATIC;
+        heroJolteon.style.width  = '';
+        heroJolteon.style.height = '';
+      }, 3000);
+    }
+  });
+  heroJolteon.addEventListener('animationend', () => heroJolteon.classList.remove('hop'));
+}
+
+/* ============================================================
+   NOW PLAYING — Last.fm (conta: Odenep, via Metrolist)
+   - Tocando: capa + "Título — Artista"
+   - Parado: mantém a última música tocada e mostra há
+     quanto tempo ela foi ouvida
+   ============================================================ */
+const LASTFM_USER = "Odenep";
+const DEFAULT_COVER = "https://images.unsplash.com/photo-1614613535308-eb5fbd3d2c17?w=300&auto=format&fit=crop&q=80";
+const NP_API = `https://lastfm-last-played.biancarosa.com.br/${LASTFM_USER}/latest-song`;
+
+const np = { key: null, itunesKey: null };
+
+function timeAgo(uts) {
+  const diff = Math.floor(Date.now() / 1000) - uts;
+  if (diff < 60) return 'just now';
+  const min = Math.floor(diff / 60);
+  if (min < 60) return `${min} min ago`;
+  const hr = Math.floor(min / 60);
+  if (hr < 24) return hr === 1 ? '1 hour ago' : `${hr} hours ago`;
+  const d = Math.floor(hr / 24);
+  return d === 1 ? '1 day ago' : `${d} days ago`;
+}
+
+async function itunesCover(title, artist) {
+  try {
+    const res = await fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(title + ' ' + artist)}&entity=song&limit=1`);
+    const json = await res.json();
+    const t = json.results?.[0];
+    return t?.artworkUrl100 ? t.artworkUrl100.replace('100x100', '300x300') : null;
+  } catch (e) { return null; }
+}
+
+async function updateNowPlaying() {
+  const trackEl = document.getElementById('track');
+  const coverEl = document.getElementById('album-cover');
+  const waveEl  = document.querySelector('.wave');
+  const titleEl = document.getElementById('np-title');
+  const agoEl   = document.getElementById('np-ago');
+  if (!trackEl || !coverEl) return;
+
+  try {
+    const res = await fetch(NP_API);
+    if (!res.ok) return;
+    const data = await res.json();
+    const track = data.track;
+    if (!track) return;
+
+    const title   = track.name;
+    const artist  = track.artist?.['#text'] || track.artist?.name || "";
+    const playing = track['@attr']?.nowplaying === 'true';
+    const key     = `${title} — ${artist}`;
+    const images  = track.image || [];
+    const lfmCover = images[images.length - 1]?.['#text'] || images[2]?.['#text'] || "";
+
+    trackEl.textContent = key;
+    np.key = key;
+
+    if (playing) {
+      waveEl?.classList.add('is-playing');
+      if (titleEl) titleEl.textContent = 'Now playing';
+      if (agoEl) agoEl.hidden = true;
+    } else {
+      waveEl?.classList.remove('is-playing');
+      if (titleEl) titleEl.textContent = 'Last played';
+      const uts = track.date?.uts ? parseInt(track.date.uts, 10) : null;
+      if (agoEl) {
+        agoEl.textContent = uts ? timeAgo(uts) : '';
+        agoEl.hidden = !uts;
+      }
+    }
+
+    // Capa: Last.fm na hora; iTunes em HD logo depois (1 busca por música)
+    if (lfmCover) coverEl.src = lfmCover;
+    if (np.itunesKey !== key) {
+      np.itunesKey = key;
+      itunesCover(title, artist).then(cover => {
+        if (np.key !== key) return;
+        if (cover) coverEl.src = cover;
+        else if (!lfmCover) coverEl.src = DEFAULT_COVER;
+      });
+    }
+  } catch (e) { /* erro de rede: mantém o que está na tela */ }
+}
+
+updateNowPlaying();
+setInterval(updateNowPlaying, 5000);
+</script>
+</body>
+</html>
