@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>odenep</title>
-<!-- Favicon: Letra 'O' em degradê amarelo para rosa com fundo transparente -->
+
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23fde047'/%3E%3Cstop offset='55%25' stop-color='%23fcd34d'/%3E%3Cstop offset='100%25' stop-color='%23fb7185'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ctext x='32' y='34' text-anchor='middle' dominant-baseline='central' font-family='system-ui,-apple-system,sans-serif' font-weight='900' font-size='56' fill='url(%23g)'>O%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,12 +13,12 @@
 :root{font-family:Manrope,sans-serif;line-height:1.6;color-scheme:dark;--gold:#e3c16a;--text:#c7c0aa;--border:#483c24;--panel:#17150f;scroll-behavior:smooth;scroll-padding-top:104px}
 *{box-sizing:border-box}body{margin:0;background:#080808;color:var(--text);min-height:100vh}h1,h2,h3,p{margin:0}a{color:inherit;text-decoration:none}svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}.wrap{width:min(960px,calc(100% - 52px));margin:auto}header{position:sticky;top:0;z-index:5;background:#080808f7;border-bottom:1px solid #27231a}nav,.brand,.tabs,.social-links,.social-links a,.hero,.music,.heading,.music h2{display:flex;align-items:center}nav{height:80px;justify-content:space-between}
 
-/* Logo: 'O' preto em quadrado degradê amarelo e rosa (mais amarelo) */
+
 .brand{display:flex;align-items:center;text-decoration:none}
 .brand-box{width:36px;height:36px;background:linear-gradient(135deg, #fde047 0%, #fcd34d 55%, #fb7185 100%);color:#080808;font-weight:800;font-size:21px;border-radius:8px;display:grid;place-items:center;line-height:1;box-shadow:0 2px 10px rgba(252,211,77,0.25);transition:transform .2s,box-shadow .2s}
 .brand:hover .brand-box{transform:scale(1.06);box-shadow:0 4px 14px rgba(252,211,77,0.4)}
 
-/* Nome Odenep e Títulos Projects / Friends em degradê Amarelo e Rosa (mais amarelo) */
+
 h1 span,
 .heading h2{background:linear-gradient(135deg, #fde047 0%, #fcd34d 55%, #fb7185 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;display:inline-block}
 
@@ -26,8 +26,6 @@ h1 span,
 .hero{gap:44px;padding:60px 0 50px}.portrait{position:relative;border-radius:50%;width:170px;aspect-ratio:1;flex:none;border:1px solid #776032;background:radial-gradient(#382e16,#19160d 72%);display:grid;place-items:center;overflow:hidden}.portrait img{width:92%;height:92%;object-fit:contain;image-rendering:pixelated}.spark{position:absolute;background:#f6d574;clip-path:polygon(40% 0,60% 0,60% 35%,100% 35%,100% 65%,60% 65%,60% 100%,40% 100%,40% 65%,0 65%,0 35%,40% 35%);height:13px;width:11px}.spark:nth-child(2){left:17%;top:24%}.spark:nth-child(3){right:13%;top:34%;scale:.7}.spark:nth-child(4){left:10%;top:59%;scale:.55}h1{font-size:clamp(32px,4vw,46px);font-weight:600;letter-spacing:-1.7px;line-height:1.25;color:#f4efdf}
 .social-links{margin-top:22px;gap:12px;flex-wrap:wrap}.social-links a{gap:8px;padding:8px 15px;border:1px solid #51452a;border-radius:8px;font-size:14px;font-weight:600;color:var(--gold);transition:.2s;cursor:pointer}.social-links svg{width:17px;height:17px}.social-links a:hover{background:var(--gold);color:#080808;border-color:var(--gold)}
 
-/* Jolteon da introdução: clique = pulinho + correndo, SEM mudar de tamanho ou posição.
-   (Sem transição de width/height: a troca de sprite é instantânea.) */
 .portrait img{cursor:pointer;transition:transform .18s ease}
 .portrait img:hover{transform:scale(1.04)}
 .portrait img.hop{animation:jolteonHop .65s cubic-bezier(.34,1.56,.4,1)}
@@ -40,12 +38,8 @@ h1 span,
 }
 
 .cards,.projects{display:grid;gap:20px;grid-template-columns:repeat(3,1fr)}.card,.project,.friends{background:var(--panel);border:1px solid var(--border);border-radius:16px}.card{padding:25px 26px 27px}.card svg{display:block;width:28px;height:28px;color:var(--gold);margin-bottom:15px}h2,h3{color:var(--gold);font-weight:600;letter-spacing:-.45px}.card h2{font-size:21px;margin-bottom:7px}p{font-size:15px;line-height:1.7}
-
-/* Horário de Brasília UTC-3 no Card About Me */
 .time-info{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:500;color:#7d7461;margin-top:14px;letter-spacing:0.2px}
 .time-info svg{width:13px;height:13px;stroke:currentColor;opacity:0.75;margin-bottom:0}
-
-/* Now Playing — sem card, só o conteúdo */
 .music{gap:21px}
 .cover{border-radius:16px;object-fit:cover;border:1px solid rgba(227,193,106,0.3);box-shadow:0 6px 18px rgba(0,0,0,0.55);display:block;transition:all 0.4s ease;background:#100e0a}
 .music:hover .cover{transform:scale(1.04)}
@@ -55,16 +49,11 @@ h1 span,
 .wave.is-playing i{animation:wavePulse 1.2s ease-in-out infinite alternate}
 @keyframes wavePulse{0%{transform:scaleY(0.35)}100%{transform:scaleY(1.2)}}
 .music .np-ago{margin:10px 0 0;font-size:.82rem;color:#9e947d}
-
 .heading{gap:13px;margin:56px 0 24px;color:var(--gold)}.heading h2{font-size:27px}.heading svg{width:27px;height:27px}.heading:after{content:'';height:1px;background:#393020;flex:1;margin-left:10px}
 .projects{grid-template-columns:repeat(2,1fr)}.project{overflow:hidden}
 .project div{padding:18px 24px 22px}.project h3{font-size:19px;margin-bottom:4px}
-
-/* Containers dos Sprites dos Projetos */
 .project-preview{width:100%;height:105px;background:radial-gradient(circle at center, #261f12 0%, #110f0a 100%);border-bottom:1px solid var(--border);display:grid;place-items:center;overflow:hidden}
 .jolteon-sprite{height:75px;width:auto;image-rendering:pixelated;filter:drop-shadow(0 4px 8px rgba(0,0,0,0.45))}
-
-/* Ampulheta animada infinita */
 .hourglass-svg{animation:hgTurn 4s cubic-bezier(0.65, 0, 0.35, 1) infinite;filter:drop-shadow(0 3px 8px rgba(227,193,106,0.25))}
 @keyframes hgTurn{0%,78%{transform:rotate(0deg)}88%,100%{transform:rotate(180deg)}}
 .sand-stream{animation:sandFlow 0.3s linear infinite}
@@ -73,10 +62,8 @@ h1 span,
 .sand-bottom{transform-origin:16px 24px;animation:fillBottom 4s linear infinite}
 @keyframes drainTop{0%{transform:scaleY(1);opacity:1}75%{transform:scaleY(0.12);opacity:0.5}78%,100%{transform:scaleY(1);opacity:1}}
 @keyframes fillBottom{0%{transform:scaleY(0.15)}75%{transform:scaleY(1.15)}78%,100%{transform:scaleY(0.15)}}
-
 .friends{display:flex;align-items:center;gap:20px;padding:28px}.friends svg{color:var(--gold);width:34px;height:34px}.friends h3{font-size:18px}
 footer{margin-top:70px;border-top:1px solid #292419;padding:26px 0 40px;display:flex;justify-content:space-between;font-size:14px}footer a{color:var(--gold)}
-
 @media(max-width:760px){.wrap{width:calc(100% - 36px)}.tabs{gap:21px}.hero{gap:24px}.portrait{width:140px}.cards{gap:12px}.card{padding:20px}.wave i:nth-child(n+25){display:none}}
 @media(max-width:640px){nav{height:66px}.tabs{gap:16px}.tabs a{font-size:13px}.hero{padding:36px 0;flex-direction:column;gap:20px;text-align:center}.social-links{justify-content:center;gap:8px;margin-top:16px}.social-links a{padding:7px 10px;font-size:13px;gap:5px}.cards,.projects{grid-template-columns:1fr}.card{display:grid;grid-template-columns:30px 1fr;column-gap:14px}.card h2{font-size:19px;margin-bottom:3px}.card svg{grid-row:span 2;margin-top:3px;width:24px;height:24px}.card .time-info{grid-column:2;margin-top:6px}.wave{display:none}.heading{margin:36px 0 18px}.heading h2{font-size:24px}}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}.portrait img.hop{animation:none}}
@@ -122,7 +109,6 @@ footer{margin-top:70px;border-top:1px solid #292419;padding:26px 0 40px;display:
 </div>
 
 <div class="cards">
-  <!-- Card About Me -->
   <section class="card">
     <svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a6 5 0 0 1 6-5h4a6 5 0 0 1 6 5v2"/></svg>
     <h2>About me</h2>
@@ -132,12 +118,10 @@ footer{margin-top:70px;border-top:1px solid #292419;padding:26px 0 40px;display:
       <span>Brasília (UTC-3) • <b id="br-clock" style="font-weight:600;color:#9e947d">--:--</b></span>
     </div>
   </section>
-
-  <!-- Card Studies -->
+   
   <section class="card"><svg viewBox="0 0 24 24"><path d="m1 9 11-5 11 5-11 5zM5 11v6q7 5 14 0v-6M22 10v6"/></svg><h2>Studies</h2><p>Mathematics, Physics and Computer Science.</p></section>
-
-  <!-- Card Hobbies com Controle de Videogame -->
-  <section class="card">
+ 
+   <section class="card">
     <svg viewBox="0 0 24 24">
       <path d="M6 12h4M8 10v4M15 13h.01M18 11h.01"/>
       <path d="M17.3 5H6.7A4.7 4.7 0 0 0 2 9.7v4.6A4.7 4.7 0 0 0 6.7 19h10.6a4.7 4.7 0 0 0 4.7-4.7V9.7A4.7 4.7 0 0 0 17.3 5z"/>
@@ -147,7 +131,6 @@ footer{margin-top:70px;border-top:1px solid #292419;padding:26px 0 40px;display:
   </section>
 </div>
 
-<!-- Now Playing (sem card, na região de sempre): capa, título e última tocada -->
 <section class="music">
   <img id="album-cover" class="cover" src="https://images.unsplash.com/photo-1614613535308-eb5fbd3d2c17?w=300&auto=format&fit=crop&q=80" alt="Album Cover">
   <div>
@@ -159,7 +142,6 @@ footer{margin-top:70px;border-top:1px solid #292419;padding:26px 0 40px;display:
 </section>
 </section>
 
-<!-- Projects -->
 <section id="projects">
   <div class="heading"><svg viewBox="0 0 24 24"><path d="M2 18V6a2 2 0 0 1 2-2h6l3 3h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2Z"/></svg><h2>Projects</h2></div>
   <div class="projects">
@@ -190,7 +172,6 @@ footer{margin-top:70px;border-top:1px solid #292419;padding:26px 0 40px;display:
   </div>
 </section>
 
-<!-- Friends -->
 <section id="friends">
   <div class="heading"><svg viewBox="0 0 24 24"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2q0-5 7-5t7 5v2M16 3a4 4 0 0 1 0 8m2 4q4 1 4 6"/></svg><h2>Friends</h2></div>
   <div class="friends"><svg viewBox="0 0 24 24"><path d="M12 21 2 11V6h2V4h6v2h4V4h6v2h2v5z"/></svg><div><h3>My friends</h3><p>Friend profiles coming soon, i think.</p></div></div>
@@ -214,8 +195,7 @@ heights.forEach((h, idx) => {
   i.style.animationDelay=(idx * 0.05)+'s';
   wave.append(i);
 });
-
-// Relógio em Tempo Real: Horário de Brasília (UTC-3)
+   
 function updateBrasiliaTime() {
   const clockEl = document.getElementById('br-clock');
   if (!clockEl) return;
@@ -230,7 +210,6 @@ function updateBrasiliaTime() {
 updateBrasiliaTime();
 setInterval(updateBrasiliaTime, 1000);
 
-// Copiar Usuário do Discord ao Clicar
 const discordBtn = document.getElementById('discord-btn');
 const discordText = document.getElementById('discord-text');
 if (discordBtn && discordText) {
@@ -245,23 +224,6 @@ if (discordBtn && discordText) {
   });
 }
 
-/* ============================================================
-   JOLTEON DA INTRODUÇÃO — clique = pulinho + 3s correndo,
-   SEM mudar de tamanho e SEM se deslocar.
-
-   1. No carregamento, medimos os pixels pintados dos dois
-      sprites (parado e correndo) via canvas.
-   2. Recortamos o PNG parado, removendo as margens transpa-
-      rentes assimétricas (era isso que fazia ele "assentar"
-      deslocado ao voltar da corrida). Agora o corpo fica
-      exatamente no centro do círculo.
-   3. A caixa do GIF é calculada para o corpo ter a MESMA
-      altura do sprite parado, e a troca é instantânea (sem
-      transição de width/height = sem "crescer por um instante").
-   4. Se o corpo do GIF não estiver centrado no próprio
-      canvas, um translate compensa (propriedade 'translate',
-      que se compõe com a animação do pulo sem conflitar).
-   ============================================================ */
 const heroJolteon = document.getElementById('hero-jolteon');
 const JOLTEON_STATIC   = 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/135.png';
 const JOLTEON_ANIMATED = 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated/135.gif';
@@ -278,7 +240,6 @@ function loadSprite(url) {
   });
 }
 
-// Mede a área realmente pintada de um sprite (ignora transparência)
 function paintedBounds(img) {
   const c = document.createElement('canvas');
   c.width = img.naturalWidth; c.height = img.naturalHeight;
@@ -310,26 +271,19 @@ function paintedBounds(img) {
     const a = paintedBounds(animImg);
     if (!s || !a || !s.h || !a.h) return;
 
-    // Recorte do sprite parado (só a parte pintada, sem margens)
     const crop = document.createElement('canvas');
     crop.width = s.w; crop.height = s.h;
     crop.getContext('2d').drawImage(statImg, s.minX, s.minY, s.w, s.h, 0, 0, s.w, s.h);
     const croppedSrc = crop.toDataURL('image/png');
 
-    // Altura do corpo que o sprite parado ocupa hoje: 92% do círculo × (parte pintada / 96)
-    const bodyH = 92 * s.h / s.nh;   // % do círculo
+    const bodyH = 92 * s.h / s.nh;
 
-    // Estado PARADO: caixa na proporção do recorte, corpo centrado no círculo
     const staticW = bodyH * s.w / s.h;
 
-    // Estado CORRENDO: mesma altura de corpo; largura segue a proporção do GIF,
-    // limitada a 96% para nunca vazar do círculo
     let runH = bodyH * a.nh / a.h;
     let runW = runH * a.nw / a.nh;
     if (runW > 96) { runW = 96; runH = runW * a.nh / a.nw; }
 
-    // Compensação: centraliza o corpo do GIF caso ele não esteja
-    // centrado no próprio canvas (em % da caixa do próprio GIF)
     const runTx = -(a.cx - a.nw / 2) / a.nw * 100;
     const runTy = -(a.cy - a.nh / 2) / a.nh * 100;
 
@@ -339,22 +293,21 @@ function paintedBounds(img) {
     jolteon.runTx = runTx;     jolteon.runTy = runTy;
     jolteon.ready = true;
 
-    // Aplica o recorte já no estado parado (mesmo tamanho de sempre, agora centrado)
     heroJolteon.src = croppedSrc;
     heroJolteon.style.width  = staticW + '%';
     heroJolteon.style.height = bodyH + '%';
-  } catch (e) { /* canvas/CORS indisponível: usa o caminho simples */ }
+  } catch (e) {}
 })();
 
 if (heroJolteon) {
   heroJolteon.addEventListener('click', () => {
     heroJolteon.classList.remove('hop');
-    void heroJolteon.offsetWidth; // reinicia a animação do pulo
+    void heroJolteon.offsetWidth; 
     heroJolteon.classList.add('hop');
     clearTimeout(jolteon.timer);
 
     if (jolteon.ready) {
-      // Correndo: caixa calibrada + corpo centralizado (troca instantânea)
+      
       heroJolteon.src = JOLTEON_ANIMATED;
       heroJolteon.style.width  = jolteon.runW + '%';
       heroJolteon.style.height = jolteon.runH + '%';
@@ -366,7 +319,7 @@ if (heroJolteon) {
         heroJolteon.style.translate = '';
       }, 3000);
     } else {
-      // Fallback (sem calibração): GIF em caixa aproximada
+      
       heroJolteon.src = JOLTEON_ANIMATED;
       heroJolteon.style.width  = '74%';
       heroJolteon.style.height = '74%';
@@ -380,12 +333,7 @@ if (heroJolteon) {
   heroJolteon.addEventListener('animationend', () => heroJolteon.classList.remove('hop'));
 }
 
-/* ============================================================
-   NOW PLAYING — Last.fm (conta: Odenep, via Metrolist)
-   - Tocando: capa + "Título — Artista"
-   - Parado: mantém a última música tocada e mostra há
-     quanto tempo ela foi ouvida
-   ============================================================ */
+
 const LASTFM_USER = "Odenep";
 const DEFAULT_COVER = "https://images.unsplash.com/photo-1614613535308-eb5fbd3d2c17?w=300&auto=format&fit=crop&q=80";
 const NP_API = `https://lastfm-last-played.biancarosa.com.br/${LASTFM_USER}/latest-song`;
@@ -451,7 +399,7 @@ async function updateNowPlaying() {
       }
     }
 
-    // Capa: Last.fm na hora; iTunes em HD logo depois (1 busca por música)
+   
     if (lfmCover) coverEl.src = lfmCover;
     if (np.itunesKey !== key) {
       np.itunesKey = key;
@@ -461,7 +409,7 @@ async function updateNowPlaying() {
         else if (!lfmCover) coverEl.src = DEFAULT_COVER;
       });
     }
-  } catch (e) { /* erro de rede: mantém o que está na tela */ }
+  } catch (e) { }
 }
 
 updateNowPlaying();
